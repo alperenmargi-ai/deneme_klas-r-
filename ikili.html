@@ -1,0 +1,73 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AktifSight · Tasarım onayı</title>
+<style>
+*{box-sizing:border-box}body{background:#0b111b;color:#e4eef9;margin:0;font:15px/1.55 system-ui}header{padding:16px 3%;background:#111d2d;display:flex;justify-content:space-between;flex-wrap:wrap}header b{font-size:20px}header i{color:#ff6670;font-style:normal}main{max-width:1430px;margin:auto;padding:18px 3%}strong{color:#ffd080}small,label{color:#a9c0d7}section,article,details{padding:15px;border-radius:10px;background:#152235;margin:10px 0;overflow-wrap:anywhere}summary{color:#99ccff;cursor:pointer}h1{font-size:22px;margin:5px 0}h2{font-size:17px;color:#88ceff;margin:5px 0}input,select,button,textarea{color:inherit;background:#0d1826;padding:10px;border-radius:6px;border:1px solid #384960;font:inherit;max-width:100%}textarea{display:block;width:100%;margin:5px 0}button{cursor:pointer;margin:3px}button:hover,.sel{background:#254671;border-color:#6cafff}button:disabled{opacity:.45;cursor:default}.yes{background:#126956}.no{background:#803741}#grid{display:grid;grid-template-columns:32% 1fr;gap:18px}aside{position:sticky;top:10px;height:96vh;overflow:auto}aside button{width:97%;text-align:left}#stats{color:#87ddeb;margin:8px 0}p{white-space:pre-wrap}#err{color:#ffd080}#view{min-width:0}.key{color:#8bb6dd;display:block}#view p{margin:9px 0}pre{white-space:pre-wrap;font:inherit}@media(max-width:780px){#grid{display:block}aside{position:static;height:280px}}
+</style>
+<header><b>Aktif<i>Sight</i> &nbsp; / &nbsp; Tasarım onayı</b><span id="user"></span></header>
+<main><strong>Rol simülasyonu · Yerel pilot · Üretime aktarım kapalı</strong> &nbsp; Onay yalnızca seçilen tasarım sürümü için geçerlidir. Güncel yürürlük ayrıca teyit edilmelidir.
+<div id="new"></div><div id="stats"></div><div id="err"></div>
+<div id="grid"><aside><input placeholder="Kod veya başlık" id="q"><select id="f"><option>Tümü</option><option>Bekleyen</option><option>Onaylanan</option><option>İade</option><option>Nihai onayda</option><option>Kanıt sorunu</option><option>HATA</option><option>BELIRSIZ</option><option>ITIRAZ_YOK</option></select><div id="list"></div></aside>
+<div id="view"></div></div></main>
+<script>
+const $=x=>document.getElementById(x),token=location.hash.slice(1),headers={'X-Token':token,'Content-Type':'application/json'};
+let data,id='Rehber-4.3-036';
+const names={ad:'Ad',bent:'Ana dayanak',fon:'Fon kapsamı',kosul:'Koşul',istisna:'İstisna',test:'Kontrol adımı',pay:'Pay',payda:'Payda',esik:'Eşik',veri:'Veri',siklik:'Önerilen sıklık',otomasyon:'Otomasyon',atif:'İlişkili hükümler',alinti:'Kaynak alıntısı'};
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const status=r=>({ONAY:'Onaylanan',GONDER:'Nihai onayda',IADE:'İade'})[r.eylem]||'Bekleyen';
+const flags=r=>!r.kanit_ok||!r.inceleme.ai_eslesme;
+const field=(k,v)=>'<p><b class="key">'+esc(k)+'</b>'+esc(v)+'</p>';
+function link(r){return '<button data-go="'+esc(r.id)+'" class="'+(id===r.id?'sel':'')+'"><small>'+esc(r.id)+' · v'+r.surum+' · '+status(r)+'</small><br>'+esc(r.oneri.ad)+'<br><small>'+esc(r.inceleme.ai.karar)+(flags(r)?' · Kanıt sorunu':'')+'</small></button>'}
+function list(){
+ const v=$('f').value,t=$('q').value.toLocaleLowerCase('tr');
+ const rows=data.rows.filter(r=>(v==='Tümü'||status(r)===v||r.inceleme.ai.karar===v||(v==='Kanıt sorunu'&&flags(r)))&&(r.id+' '+r.oneri.ad).toLocaleLowerCase('tr').includes(t));
+ $('list').innerHTML=rows.map(link).join('')||'Kayıt yok';
+}
+function view(){
+ const r=data.rows.find(x=>x.id===id),j=r.inceleme,a=j.ai,s=data.source[j.bolum],g=r.gorus;
+ const fields=Object.keys(names),prior=r.gecmis.find(x=>x.surum<r.surum);
+ const own=data.actor===r.sahip,pending=r.eylem==='GONDER',ai=r.eylem==='GORUS';
+ const ack='<label><input type="checkbox" id="ack"> Kayıtlı sürümü, dayanağı ve varsa itirazları inceledim.</label><br>';
+ const btn=(k,t)=>'<button class="yes" data-act="'+k+'">'+t+'</button>';
+ const form=o=>fields.map(k=>'<label>'+names[k]+'<textarea rows="2" id="v_'+k+'">'+esc(o[k])+'</textarea></label>').join('');
+ const choices=a=>a.map(x=>'<option>'+esc(x)+'</option>').join('');
+ const reason='<textarea id="note" placeholder="İşlem gerekçesi veya iade açıklaması" rows="2"></textarea>';
+ $('new').innerHTML=own?'<button id="create">+ Yeni kontrol yaz</button>':'';
+ if(own)$('create').onclick=()=>{
+ $('view').innerHTML='<h1>Yeni kontrol</h1>Dayanak <select id="target">'+choices(Object.keys(data.source))+'</select><details><summary>Kaynak metin</summary><p id="src"></p></details>Uygulanmayan alanlara gerekçesini yazın.'+form({})+reason+btn('YENI','Taslağı kaydet');
+ $('target').onchange=()=>$('src').textContent=data.source[$('target').value].metin;$('target').onchange();window.scrollTo(0,0)};
+ $('view').innerHTML='<small>'+esc(id)+' · Sürüm '+r.surum+' · '+status(r)+'</small><h1>'+esc(r.oneri.ad)+'</h1>'+
+ '<article><h2>İncelenen tasarım</h2>'+['bent','fon','test','esik','istisna'].map(k=>field(names[k],r.oneri[k])).join('')+
+ '<details><summary>Tüm alanlar</summary>'+fields.map(k=>field(names[k],r.oneri[k])).join('')+'</details>'+
+ (prior?'<details open><summary>Önceki sürümden farklar</summary>'+(fields.filter(k=>prior.oneri[k]!==r.oneri[k]).map(k=>field(names[k],prior.oneri[k]+' → '+r.oneri[k])).join('')||'Metin değişmedi. Karar yeniden açıldı.')+'</details>':'')+
+ field('Tasarım alıntısı · '+(r.kanit_ok?'eşleşti':'eşleşmedi'),r.oneri.alinti)+
+ '<details><summary>Kaynak metin · '+esc(s.belge)+' · s. '+s.sayfa.join('–')+'</summary>'+field('PDF SHA-256',s.pdf_sha)+field('Madde',s.metin)+'</details></article>'+
+ (a.karar==='Manuel'?'': '<article><h2>İlk öneriye ilişkin model görüşü · '+esc(a.karar)+'</h2>'+(r.surum>1?'<strong>Bu görüş ilk sürüme aittir.</strong>':'')+
+ field('İlk test',j.ilk_test)+field('DeepSeek',a.gerekce)+field('Düzeltme önerisi',a.duzeltme)+field('Sınama',a.sinama)+field('Model kanıtı · '+(j.ai_eslesme?'eşleşti':'eşleşmedi'),a.kanit)+field('İlk teknik uyarılar',[...j.eski,...j.uyari].join(' · ')||'Yok')+'</article>')+
+ '<article><h2>İlişkili pilot önerileri</h2>'+(j.ilgili.map(i=>link(data.rows.find(x=>x.id===i))).join('')||'Tanımlanmadı')+'<h2>Uzlaştırma</h2>'+
+ (g?field(g.sonuc,g.gerekce)+field('Önerilen test',g.test)+field('Kanıt',g.kanit):'Ek model görüşü yok.')+'</article>'+
+ '<article><h2>Karar · '+status(r)+'</h2>'+field('Kontrolör / Son atanan',r.sahip+' / '+(r.atanan||'—'))+field('Son işlem · '+r.eylem,r.notu)+
+ (g?field('Görüşün ait olduğu sürüm',g.surum+' · '+(r.yanit||'Yanıt bekliyor')):'')+
+ (own&&!pending? (ai?((g.sonuc==='DUZELT'&&g.test!==r.oneri.test?btn('KABUL','Önerilen testi yeni sürüme uygula'):'')+btn('RED','Mevcut metni koru')):
+ '<details><summary>Tasarımı düzenle</summary>'+form(r.oneri)+btn('DUZENLE','Yeni sürümü kaydet')+'</details>'+
+ (r.eylem==='ONAY'?'':(!r.yanit?field('İsteğe bağlı agent incelemesi · Terminal komutu','python ikili.py --uzlastir '+id):'')+ack+'Onaycı <select id="target">'+choices(data.roles.slice(1))+'</select>'+btn('GONDER','Nihai onaya gönder')))+reason:
+ pending&&r.atanan===data.actor?ack+btn('ONAY','Bu sürümü onayla')+btn('IADE','Kontrolöre iade et')+reason:'Salt okunur')+'</article>'+
+ '<h2>İşlem geçmişi</h2>'+r.gecmis.map(x=>'<details><summary>v'+x.surum+' · '+esc(x.eylem)+' · '+esc(x.an)+' · '+esc(x.kisi)+'</summary>'+field('Gerekçe',x.notu)+field('Atama',x.atanan)+(x.gorus?field('Agent görüşü',x.gorus.gerekce+' / '+x.gorus.test):'')+fields.map(k=>field(names[k],x.oneri[k])).join('')+'</details>').join('');
+}
+async function load(){
+ const resp=await fetch('/data',{headers});if(!resp.ok){$('view').innerHTML='';$('list').innerHTML='';throw Error('Oturum veya kaynak geçersiz. Terminali kontrol edin.')}
+ data=await resp.json();$('user').textContent='Yerel kullanıcı · '+data.actor;
+ $('stats').textContent=['Bekleyen','Onaylanan','İade','Nihai onayda'].map(v=>v+' '+data.rows.filter(r=>status(r)===v).length).join('   /   ')+'   /   Aktif 0';
+ list();view()
+}
+$('f').onchange=$('q').oninput=list;
+document.onclick=async e=>{
+ const b=e.target.dataset;if(b.go){id=b.go;list();view();window.scrollTo(0,0);return}
+ if(!b.act)return;
+ const r=data.rows.find(x=>x.id===id),edit=$('v_ad')&&Object.fromEntries(Object.keys(names).map(k=>[k,$('v_'+k).value]));
+ if(edit&&!['YENI','DUZENLE'].includes(b.act)&&Object.keys(names).some(k=>edit[k]!==r.oneri[k]))return alert('Önce düzenlemeyi yeni sürüm olarak kaydedin.');
+ const note=$('note').value.trim();if(!note)return alert('Gerekçe yazın.');
+ if(!confirm((b.act==='YENI'?'Yeni taslak':id+' / v'+r.surum)+' · '+b.act+' kaydedilsin mi?'))return;
+ try{const res=await fetch('/karar',{method:'POST',headers,body:JSON.stringify({k:id,no:r.no,act:b.act,note,edit,target:$('target')?.value,ack:$('ack')?.checked})});
+ const ans=await res.json();if(!ans.ok)return alert(ans.error||'Kaydedilemedi');id=ans.id;await load();window.scrollTo(0,0)}catch(err){alert(err.message)}
+};
+load().catch(err=>$('err').textContent=err.message);
+</script></html>

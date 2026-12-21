@@ -1,0 +1,13 @@
+AktifSight 0.10 | İki aşamalı tasarım onayı
+ikili.py ve ikili.html dosyalarını capraz.py ile aynı klasöre çıkarın. Önceki 70 önerinin pilot ve inceleme JSON dosyaları ile arşiv gerekir. 0.9 kararları ayrı kalır.
+PowerShell
+python ikili.py --kontrol
+python ikili.py --rol kontrolor
+Rehber-4.3-036 ile deneyin. Gerekçe girin, inceleme kutusunu işaretleyin, onayci1 seçin ve gönderin. Düzenlemeyi önce kaydedin. Manuel taslak için Yeni kontrol yaz seçeneğiyle üç pilot bölümden birini seçin. Kaynak alıntısını seçtiğiniz metinden aynen 20–650 karakter alın.
+İkinci terminalde
+python ikili.py --rol onayci1
+Aynı kaydı açıp gerekçeyle iade edin. İlk sekmeyi F5 ile yenileyin. Düzenleyip yeniden gönderin. Onaycı sekmesini F5 ile yenileyip sürüm farklarını inceleyin. Onaylanan kayıt düzenlenince tekrar onay gerekir. onayci2 diğer test kullanıcısıdır. Ctrl+C ile sunucuları kapatın. Oturum adreslerini paylaşmayın.
+İsteğe bağlı, ilk gönderimden önce veya iade sonrası ayrı terminalde
+python ikili.py --uzlastir Rehber-4.3-036
+Bu tek komut .env ile AktifGPT Qwen3.8-27B modeline kayıtlı taslağı, ilgili kaynak metnini, ilk görüşü ve bağlantılı ilk önerileri gönderir. Yalnız kurumca izinli ortamda, kamuya açık veya sentetik içerikle deneyin. F5 ile yenileyin. Kontrolör test metni önerisini kabul edebilir veya mevcut metni koruyabilir. Diğer alanları kendisi düzenler. Agent veri tabanını sorgulamaz. Alıntı eşleşmesi hukuki doğruluk garantisi vermez.
+Yerel rol simülasyonudur. Aynı kişi farklı rollerle başlatabilir. Üretim yetkilendirmesi, otomatik bildirim, yeni mevzuattan sürüm oluşturma ve canlı kontrol çalıştırma yok. Yerel ikili_onay/kararlar.sqlite ile varsa cagrilar.jsonl dosyasını koruyun. Arşiv veya rapor değişirse işlem durabilir. Bu durumda kaynak ve pilot eşleşmesini inceleyin.

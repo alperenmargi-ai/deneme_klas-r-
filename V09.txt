@@ -1,0 +1,33 @@
+AktifSight V0.9 | Tasarım onayı • Yerel test
+Dosyaları V0.8 projesinde capraz.py yanına çıkarın. Başka proje açılmaz.
+Bu pilot mevcut 70 kayıtla sınırlıdır. Aşağıdaki özgün dosyalar gerekir.
+kural_rapor/pilot_81fe07c7bda94717b90a039d56da2bac.json
+capraz_rapor/inceleme_6471f5ae07174ffe8830aa701ed902a3.json
+izleme/arsiv.sqlite ve V0.5 envanter JSON dosyası
+Dosyaları elle düzenlemeyin. Yarım kalmış kopya yerine tamamlanmış rapor kullanılmalı.
+
+1. python onay.py --kontrol
+70 öneriyi alır. Onay vermez. API çağırmaz.
+2. İsteğe bağlı tek model görüşü
+python onay.py --uzlastir Rehber-4.3-036
+Qwen3.8-27B hedeften, model itirazından ve 037 dahil tanımlı bağlardan yararlanır.
+Bu komut yalnız bekleyen ilk sürümde bir çağrı yapar. Kayıtlı müfettiş notlarını göndermez.
+Başarılı görüş doğrudan tasarıma yazılmaz. Yeni görüşte otomatik karar yoktur.
+3. python onay.py
+Tarayıcı otomatik açılmazsa yalnız kendi terminalinizdeki bağlantıyı açın.
+Bağlantı oturum anahtarı içerir, paylaşmayın. Çıkarken sekmeyi kapatın ve terminalde Ctrl+C kullanın.
+036 ve 037 ile başlayın. Kararı ilgili kaydın kendi sayfasında verin.
+Gerekçe zorunlu. Görüş ayrılığı halinde itirazları gerekçede yanıtlayın.
+İade ve ret sonrasında düzeltme için Yeni tasarım sürümü oluştur bölümünü kullanın.
+Yeni sürüm eskisini beklemeye almaz, eski karar geçmişte korunur. Son sürüm yeniden onay bekler.
+Kararı değiştirmek için yeniden açın. Kaydetmeden başka kayda geçerseniz düzenlemeler kaybolur.
+Önerinin kendi kaynak alıntısı eşleşmedikçe tasarım onayı kapalıdır. DeepSeek'in alıntısı ayrı gösterilir.
+Metinleri kişisel veri, müşteri veya portföy bilgisi girmeden test edin.
+
+Kararlar insan_onayi/kararlar.sqlite içinde tutulur. Ek API denemeleri cagrilar.jsonl içine yazılır.
+Mevcut kurumsal platforma yazmaz. Pilot şifreleme, kurumsal kimlik doğrulama, rol ayrımı, değiştirilemez merkezi log ve üretim yayını içermez.
+Kullanıcı adı yerel sistemden gelir ve yetki kanıtı değildir. Bu pilotu ağda yayımlamayın.
+Kaynak denetimi yalnız arşivdeki III-52.1 ve Rehber sürümlerini ve iki girdi dosyasını kapsar.
+Yeni sürüm veya kaynak uyarısı olursa inceleme durur. Yasal güncellik, yeni belgeyi otomatik işleme,
+değişiklik bildirimi, ilişkili kuralların yeniden üretimi ve canlı yürürlük geçişi henüz yoktur.
+İlişkiler pilot için elle tanımlandı. Bağlantılı tasarımları ayrıca kontrol edin.
