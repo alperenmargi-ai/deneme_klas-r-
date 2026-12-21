@@ -1,0 +1,48 @@
+AktifSight 0.11 | Kontrol kapsamı ve mükerrerlik incelemesi
+
+Mevcut V0.10 proje klasöründe ikili.py yanına çıkarın. Eski dosyaları değiştirmeyin.
+Kapalı tarayıcıyla da çalışır. 036 için görüşe henüz yanıt vermemiş olabilirsiniz.
+Önceki onay kararlarını değiştirmez. Portföy verisi sorgulamaz.
+
+1. PowerShell'de proje klasöründe çalıştırın
+python kapsam11.py
+
+ikili_onay/kararlar.sqlite salt okunur açılır. Her kod için son kayıtlı tasarım alınır.
+Henüz kabul edilmemiş model metni bu tasarımın yerine geçmez. Yerel değişiklikler
+ile manuel tasarımlar da yerel rapora girer. 70 ilk tasarımda 2.415 çift vardır.
+Ortak dayanak, olası atıf, aynı test ve sözcük benzerliği adayları işaretlenir.
+Benzerlik, seyrek sözcükleri daha çok ağırlıklandıran Jaccard oranıdır.
+En az üç ortak sözcük ve 0,20 oranı ön eleme varsayımıdır. Hukuki eşik değildir.
+Raporun İlişki listesi bölümünü açın. Ctrl+F ile Rehber-4.3-036 arayın.
+
+2. AktifGPT ile tek grup denemesi
+python kapsam11.py --ai --odak Rehber-4.3-036
+
+Dayanak alanından eşleşen grubu bulur. Bölüm metnini, hedef tasarımların ilgili
+alanlarını ve diğer tasarımların test metinlerini Qwen3.8-27B modeline iletir.
+Bu modda boşluk taranmaz. Eski model görüşleri ve elle girilen ilişki listeleri
+gönderilmez. Aynı maddenin farklı bentleri ve bölümler arası ilişkiler gözden kaçabilir.
+
+3. Tüm pilot için isteğe bağlı
+python kapsam11.py --ai
+Yalnız bir bölümü incelemek için örneğin
+python kapsam11.py --ai --bolum 4.3
+
+Tam koşuda üç ayrı hedef bölüm işlenir. Her istekte diğer bölümlerin testleri de bulunur.
+Model 17, 4.3 ve 6.3 için öneri verir. Tüm mevzuatı veya yürürlüğü doğrulamaz.
+Bölüm bazında eksik yükümlülük araması model yorumudur. Kapsam yüzdesi hesaplanmaz.
+Yanıt kesilir, zaman aşılır veya hedef kimlikler eksik gelirse işlem durur.
+Önceki başarılı bölümler aynı raporda kalır. Sadece eksik bölümü ayrı çalıştırabilirsiniz.
+Her koşu ayrı rapor üretir. Tekrar çağrı yeni API kullanımı anlamına gelir.
+
+Kurumun izin verdiği AktifGPT ortamında mevcut .env kullanılır. Model adı sabittir.
+Pilot dışı veya değiştirilmiş tasarım algılanırsa bu sürüm API çağrısını durdurur.
+Yerel raporda tasarım metinleri bulunur. Raporları kurum içinde saklayın.
+kapsam11_rapor klasöründeki HTML insan incelemesi, JSON işlem kaydı içindir.
+Kayıtlar zaman, kaynak ve girdi özetleri, hedefler, sonuç, varsa hata ve token içerir.
+Bunlar yerel dosyalardır. Merkezi ve değiştirilemez bankacılık logları henüz bağlı değildir.
+Model yanıtları yalnız öneridir. Teyitsiz alıntılar için kaynak kontrolü gerekir.
+Bu sürüm hiçbir tasarımı değiştirmez, onaylamaz veya devreye almaz.
+
+İsteğe bağlı çevrimdışı test
+python test_kapsam11.py
