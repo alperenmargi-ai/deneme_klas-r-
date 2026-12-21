@@ -1,0 +1,55 @@
+AktifSight 0.4.1 | Mevzuat kaynak mutabakatı | Windows, Python 3.10+
+Bu paket bir pilot. Banka sistemlerine bağlanmaz ve alarm kapatmaz.
+
+1. ZIP'i ayrı bir yerel klasöre çıkarın. Eski projeyi saklayın. Önceki canlı
+kayıtları görmek isterseniz programlar kapalıyken eski izleme klasörünün
+bir KOPYASINI bu yeni klasörde kapsam.py yanına koyun. Arşivler birleşmez.
+Boş klasörle başlarsanız eski kayıtlar raporda yer almaz.
+2. VS Code'da yeni klasörü açın. Terminal > New Terminal.
+python -m pip install -r requirements.txt
+python kapsam.py
+Start-Process .\izleme\kapsam.html
+
+3. İlk tur son bülteni, tüm görünen yıllık liste sayfalarını (en fazla 50),
+III-52.1, III-52.2, III-52.3, III-52.4, Rehber ve günün Resmî Gazete ana sayfasını ister. Önceki yıllara
+gitmez. Yıl içindeki numara boşluklarını bildirir. Bekleyen PDF'ler hata
+sayılmaz ama taramanın eksik olduğunu gösterir. 2 çıkış kodu teknik eksik,
+bekleyen veya sürüm uyarısıdır. 0 sadece tanımlı tur içindir.
+python kapsam.py --adet 5
+En yeni bültene ek olarak en çok 5 eski PDF indirir. Başarılı arşiv
+kopyalarını yeniden kullanır. Tekrarlayan hatalar kotayı tüketebilir.
+python kapsam.py --adet 100
+Yıl içinde 100'e kadar ek PDF isteği yapabilir. Dakikalar sürebilir.
+python kapsam.py --yenile --adet 100
+Eski PDF'leri de uzaktan tekrar ister. Adet düşükse önce en yeniler
+yenilenir. Eski adresi değişmeyen PDF revizyonları için tam tur seçin.
+python arsiv_pdf.py
+Yerel PDF'leri SHA-256 kontrolüyle pdfler altına kopyalar. Karantina hariç.
+Aynı anda iki tarama çalıştırmayın. HTML zamanını kontrol edin. Yarım kalan
+turların önceki raporu ekranda kalabilir. Her biten tur ayrı HTML ve JSON
+üretir. izleme/arsiv.sqlite içinde özgün dosyalar ve olaylar bulunur.
+Karantina kaydı PDF biçiminde gelen hatalı dosya içindir. PDF olmayan
+hata yanıtı kaydedilmez. Metin alınması OCR veya anlam doğrulaması değildir.
+Arşiv yerel pilot kaydıdır, değiştirilemez kurumsal log özelliği yoktur.
+
+4. kapsam.py model çağırmaz. ESKI_KOMUTLAR.txt önceki karşılaştırma
+komutlarını açıklar. Artık python izle.py --rehber-ornek --ai iki tarihsel
+PDF'yi de tarihsel/arsiv.sqlite içine kaydeder. Canlı arşivle karışmaz.
+kapsam.py ile izle.py aynı canlı belge geçmişini kullanır. Kapsam taramasında
+Rehber değişmişse son iki farklı metni analiz için python izle.py --arsiv --ai
+kullanın. İlk kayıt için bu komut çalışmaz. Ayrı model çıktıları otomatik
+olarak kontrol taslaklarına eklenmez. Anahtarları göndermeyin.
+5. Testler isteğe bağlıdır. python -m unittest komutunda görünen 401 taklittir.
+Son satırlarda OK aranır. Gerçek modele çağrı yapılmaz.
+
+Kapsam sınırları
+Belge ile taslak bağlantısı yalnızca incelenen PDF'lerin tam SHA-256
+eşleşmesiyle kurulur. Kaynak değişirse taslak otomatik devreye alınmaz.
+Gösterilmeyen hükümler kapsam dışında kabul edilemez. Rehber 4.3 ve 6.3
+pilotları dışında otomatik kural üretimi yoktur. Canlı fon verisi,
+bildirim gönderimi ve yürürlük teyidi bu sürümde yoktur. Kapsam envanteri
+fon türleri, güncel ve önceki düzenlemeler, değişiklikler, yürürlükten
+kaldırmalar ve fon bazlı belgelerle ayrıca tamamlanmalıdır.
+
+0.4.1 güncellemesi
+Her iki canlı komut dört tebliği de tarar. BYF, GYF, GSYF için henüz kural çıkarımı yoktur. Eski sürümün izleme klasörü desteklenir.

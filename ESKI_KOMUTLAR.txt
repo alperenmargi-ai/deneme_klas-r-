@@ -1,0 +1,19 @@
+AktifSight • Mevzuat + AktifGPT 0.3 | Python 3.10+
+0.1 veya 0.2 klasöründeki izleme dizininin yedeğini alın. Program kapalıyken ZIP'in içeriğini mevcut izle.py ile aynı klasöre çıkartın. Paket arşiv veya .env içermez. test_izle.py ve test_ai.py sadece yerel testlerdir.
+VS Code > Terminal > New Terminal. Çalışan AktifGPT örneğindeki Python ortamını kullanın.
+
+1. python -m pip install -r requirements.txt
+2. Var olan ve sadece AktifGPT ayarlarını içeren .env yolunu bu PowerShell penceresi için belirtin.
+$env:AKTIFGPT_ENV_FILE = "C:\ornek\proje\.env"
+Yolu kendinize göre değiştirin. Yol belirtilmezse izle.py yanında .env aranır. Dosyada olmayan ayarlar ortamdan okunur. AKTIFGPT_API_URL çalışan SDK örneğindeki HTTPS adresiyle birebir aynı olmalı. AKTIFGPT_API_KEY ve AKTIFGPT_MODEL kullanılır. Sırları ortak veya eşitlenen klasöre koymayın.
+3. python izle.py --rehber-ornek --ai
+26.10.2026 ve 17.12.2026 dosyalarını SPK'dan alır. İlk 6 sayfayı atlayıp iki seviyeli başlıkları bulur. Açıklamaları kıyaslar. rehber_ornek.html ham farkı gösterir. 4.3 ve 6.3 için ikişer metin tek tek, toplam iki istekte, modele gider. Her tekrar yeniden istek yapar. ai_rapor içindeki en yeni ornek_*.html dosyasını açın. Aynı isimli JSON kayıt ayrıntılarını taşır. Tarihsel deneme canlı arşivi değiştirmez.
+4. python izle.py --canli --ai
+Tebliğ, SPK Rehber sayfası, yıllık bülten listesinin ilk sayfası ve Resmî Gazete güncel başlıklarını tek tur izler. İlk bülten taraması son bülteni alır. Sadece tarama eksiksizse ve Rehber metni değiştiyse modele gider. Eşleşmiş, boşluk dışı fark içeren en fazla 6 başlık desteklenir. Yeni veya silinmiş başlık, 6 üzeri fark ya da eşleşme yoksa otomatik analiz durur. 48 bin karakteri aşan istek atlanır. 0.1 arşivi korunur. izleme/sonuc.html tarama raporu, ai_rapor/arsiv_*.html model raporudur.
+5. python izle.py --arsiv --ai
+Son iki farklı arşiv metni için yeniden deneme. Bu komut da API kullanır. Başarısız bir analiz --canli ile otomatik olarak yeniden denenmez.
+6. python izle.py --canli
+Sadece kaynak izleme. --ai olmadan model çağrısı yapılmaz.
+
+ALINTILAR_ESLESTI sadece alıntıların ikisinin de kendi PDF metninde boşluk normalizasyonu sonrası bulunduğunu belirtir. Yorum insan incelemesi gerektirir. FORMAT_VEYA_ALINTI_TEYITSIZ durumunda yorum gösterilmez. API_HATASI halinde hata türü ve varsa HTTP kodu kaydedilir. Yönlendirme ve otomatik API tekrarı kapalıdır. Testlerde görünen HTTP 401 simülasyondur.
+Tam arşiv, mükerrer Gazete, tablo ve dipnot ayrıştırma, OCR, KAP, otomatik zamanlama ve banka entegrasyonu kapsam dışındadır. Kaynaklar geçici olarak erişilemeyebilir. Ham PDF ve SQLite arşivi yereldir. Dosyalar değiştirilebilir. Gerçek banka verisi eklemeyin. Modül yürürlük veya hukuki karar vermez, kontrol kütüphanesini değiştirmez.

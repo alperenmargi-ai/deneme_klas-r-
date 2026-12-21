@@ -1,0 +1,4 @@
+pypdf==6.21.4
+openai>=1.30,<3
+python-dotenv>=1,<2
+httpx>=0.25,<1
