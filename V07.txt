@@ -1,0 +1,23 @@
+V0.7 • V0.6 projesine ekleyin. Önceki dosyalar korunur.
+python dogrula.py
+python dogrula.py --ai
+Bu komutlardan ilki çevrimdışıdır. İkincisi tek çağrı yapar ve belirtilen
+V0.6 pilotunda dört öneriyi inceler. Yeni raporda önce inceleme yapılan
+öneriler listelenir. Her çalıştırma dogrulama_rapor klasöründe ayrı HTML
+ve JSON üretir. Uyarılar ve model görüşleri insan incelemesi içindir.
+Otomatik onay, kod üretimi veya kural değişikliği yapılmaz.
+
+Varsayılan dosya kural_rapor/pilot_81fe07c7bda94717b90a039d56da2bac.json
+Başka bir orijinal V0.6 JSON için --pilot "dosya yolu" kullanılır.
+Girdi olarak sadece değiştirilmemiş mevzuat pilotlarını kullanın.
+PDF ve madde özetleri arşivle karşılaştırılır. Pilot dosyası imzalı değildir.
+Model çağrısı mevcut .env ayarını kullanır. Hedef bölüm, 4.3 için madde 17
+bağlamı ve öneri alanları gönderilir. Kaynaklar V0.5 pilot sürümleridir.
+
+İsteğe bağlı tam tarama komutu
+python dogrula.py --ai --tumu
+70 öneri için 19 çağrı yapar. Önceki çağrıyı da tekrarlar. API veya
+biçim hatasında durur. Yeniden başlatma ilk gruptan başlar.
+Sayılar metinden ayıklanır. Karşılaştırma yönü, sayının birimi, istisna
+ve tarih yorumları otomatik doğrulanmaz. Yerel uyarılar pilot için
+hazırlanmıştır. Bilinmeyen hataları ve atlanan hükümleri kaçırabilir.
