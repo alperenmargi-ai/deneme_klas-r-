@@ -1,0 +1,14 @@
+AktifSight 0.8 • Mevcut model_test.py, analiz.py ve kural.py ile aynı klasöre çıkarın.
+python gemma_yapi.py
+Tek yeni Gemma çağrısı. model_rapor/gemma_yapi_*.json içinde yapıyı gösterir.
+Sadece 10 yanıt varsa kural görevi eksiktir. Sarmal içindeki nesne ayrıca puanlanır.
+python capraz.py
+Yerel inceleme. kural_rapor/pilot_81fe07c7bda94717b90a039d56da2bac.json gerekir.
+python capraz.py --ai
+Tek DeepSeek çağrısı. 17-002, 005, 009 ve 015 incelenir.
+capraz_rapor klasöründeki son HTML ve JSON dosyalarına bakın. Kaynak veya model uyuşmazlığında durur.
+Yalnızca orijinal ve değiştirilmemiş V0.6 pilotunu kullanın. Pilot imzalı değildir.
+İstek hedef mevzuat metnini ve öneri alanlarını içerir. Portföy sorgusu yapılmaz.
+İsteğe bağlı python capraz.py --ai --tumu baştan 19 çağrı yapar. 4.3 için m.17 de gönderilir.
+Yeniden çalıştırmak önceki çağrıları tekrarlar. Tam turda 70 öneri incelenir, 249 bölüm taranmaz.
+Hiçbir sonuç otomatik onay değildir. Düzeltmeler raporda kalır.
